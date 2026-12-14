@@ -30,9 +30,15 @@ int main(void) {
 }
 ```
 
+## Limitations
+
+Messages are truncated at 127 bytes. The logger is not thread-safe; add your own locking if needed.
+
 ## Roadmap
 
-See the pinned [Roadmap issue](https://github.com/dmu9938-cmyk/ringlog/issues) for upcoming features (JSON line formatter, CMake install target, and optional mutex hook callbacks).
+- JSON line formatter
+- CMake install target
+- Optional mutex hook callbacks
 
 ## Contributing & Security
 

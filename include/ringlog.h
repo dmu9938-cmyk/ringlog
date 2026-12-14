@@ -40,8 +40,15 @@ bool ringlog_init(ringlog_t *log, ringlog_entry_t *storage, size_t capacity, rin
 /**
  * Push a formatted log entry into the ring buffer.
  * Overwrites the oldest entry if the buffer is full.
+ * Messages longer than 127 bytes are truncated.
+ * Returns false if the level is below min_level or an argument is invalid.
+ * Not thread-safe: add your own locking if writers and readers run concurrently.
  */
-bool ringlog_write(ringlog_t *log, ringlog_level_t level, uint64_t timestamp_ms, const char *fmt, ...);
+bool ringlog_write(ringlog_t *log, ringlog_level_t level, uint64_t timestamp_ms, const char *fmt, ...)
+#if defined(__GNUC__)
+    __attribute__((format(printf, 4, 5)))
+#endif
+    ;
 
 /**
  * Pop the oldest log entry from the ring buffer.

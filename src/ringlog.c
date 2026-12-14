@@ -38,9 +38,13 @@ bool ringlog_write(ringlog_t *log, ringlog_level_t level, uint64_t timestamp_ms,
 
     va_list args;
     va_start(args, fmt);
-    vsnprintf(entry->message, sizeof(entry->message), fmt, args);
+    int written = vsnprintf(entry->message, sizeof(entry->message), fmt, args);
     va_end(args);
 
+    if (written < 0) {
+        entry->message[0] = '\0';
+        return false;
+    }
     return true;
 }
 
