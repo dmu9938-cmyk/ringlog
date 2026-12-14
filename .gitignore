@@ -1,0 +1,4 @@
+test_ringlog
+*.o
+*.a
+build/
